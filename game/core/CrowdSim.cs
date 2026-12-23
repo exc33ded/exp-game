@@ -25,6 +25,7 @@ public sealed class CrowdSim
     readonly int[] queue = new int[FloorGrid.TileCount];
     readonly float[] flowX = new float[FloorGrid.TileCount];
     readonly float[] flowZ = new float[FloorGrid.TileCount];
+    readonly bool[] clear = new bool[FloorGrid.TileCount]; // no hole between this tile and the player
     readonly FloorGrid[] floors;
     int flowFloor = -1, flowTile = -1, flowVersion = -1;
 
@@ -125,8 +126,8 @@ public sealed class CrowdSim
         float toX = playerX - X[i], toZ = playerZ - Z[i];
         float d = MathF.Sqrt(toX * toX + toZ * toZ);
         float dirX = flowX[tile], dirZ = flowZ[tile];
-        // Close up, head straight in: the player's own tile has no direction of its own.
-        if (d < FloorGrid.TileSize * 1.5f && d > 0.001f) { dirX = toX / d; dirZ = toZ / d; }
+        // Head straight in when close, or when no hole is in the way. Otherwise follow the map around it.
+        if ((clear[tile] || d < FloorGrid.TileSize * 1.5f) && d > 0.001f) { dirX = toX / d; dirZ = toZ / d; }
 
         float moveX = dirX * Speed * pace[i] * dt, moveZ = dirZ * Speed * pace[i] * dt;
         Separate(i, tile, ref moveX, ref moveZ);
@@ -219,6 +220,7 @@ public sealed class CrowdSim
         for (int t = 0; t < FloorGrid.TileCount; t++)
         {
             flowX[t] = flowZ[t] = 0;
+            clear[t] = grid.IsSolid(t) && ClearLine(grid, FloorGrid.CentreX(t), FloorGrid.CentreZ(t), playerX, playerZ);
             if (distance[t] == Far || distance[t] == 0) continue;
             int x = t % FloorGrid.Size, z = t / FloorGrid.Size, best = distance[t];
             for (int dz = -1; dz <= 1; dz++)
@@ -236,6 +238,15 @@ public sealed class CrowdSim
                     flowZ[t] = dz / length;
                 }
         }
+    }
+
+    static bool ClearLine(FloorGrid grid, float x, float z, float toX, float toZ)
+    {
+        float dx = toX - x, dz = toZ - z;
+        int steps = (int)(MathF.Sqrt(dx * dx + dz * dz) / 0.5f) + 1;
+        for (int i = 1; i <= steps; i++)
+            if (!grid.IsSolid(FloorGrid.TileAt(x + dx * i / steps, z + dz * i / steps))) return false;
+        return true;
     }
 
     void Reach(int tile, int steps, FloorGrid grid, ref int write)

@@ -38,7 +38,7 @@ public partial class Main : Node3D
         AddChild(player);
         camera = new Camera3D { Fov = 65, Far = 300 };
         AddChild(camera);
-        AddChild(new DirectionalLight3D { RotationDegrees = new Vector3(-55, 35, 0) });
+        AddChild(new DirectionalLight3D { RotationDegrees = new Vector3(-55, 35, 0), LightEnergy = 0.8f });
         AddChild(new WorldEnvironment
         {
             Environment = new Godot.Environment
@@ -47,7 +47,7 @@ public partial class Main : Node3D
                 BackgroundColor = new Color(0.08f, 0.08f, 0.12f),
                 AmbientLightSource = Godot.Environment.AmbientSource.Color,
                 AmbientLightColor = Colors.White,
-                AmbientLightEnergy = 0.5f,
+                AmbientLightEnergy = 0.35f,
             }
         });
 
@@ -152,7 +152,7 @@ public partial class Main : Node3D
 
     MultiMesh AddMultiMesh(PrimitiveMesh mesh, int capacity, out float[] data)
     {
-        mesh.Material = new StandardMaterial3D { VertexColorUseAsAlbedo = true };
+        mesh.Material = new StandardMaterial3D { VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true };
         var multi = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = mesh };
         multi.InstanceCount = capacity; // must come after the format
         data = new float[capacity * FloatsPerInstance];

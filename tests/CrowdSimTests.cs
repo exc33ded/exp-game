@@ -26,6 +26,15 @@ public static class CrowdSimTests
         Check.That(c.AnyNear(0, 50, 50, 1), "enemy ended at " + c.X[0] + ", " + c.Z[0]);
     }
 
+    public static void EnemyHeadsStraightAcrossOpenFloor()
+    {
+        var c = new CrowdSim(TwoFloors(), 1);
+        c.Spawn(0, 11, 11);
+        Steps(c, 60 * 3, 51, 31); // the straight line rises 1 for every 2 across
+        float off = MathF.Abs((c.Z[0] - 11) - (c.X[0] - 11) / 2);
+        Check.That(off < 0.5f, "strayed " + off + " m from the straight line");
+    }
+
     public static void EnemyWalksAroundAHole()
     {
         var floors = TwoFloors();
