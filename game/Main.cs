@@ -18,6 +18,7 @@ public partial class Main : Node3D
     float[] tileData, enemyData;
     Camera3D camera;
     MeshInstance3D player;
+    Feedback feedback;
     float yaw;
     PlayerInput pressed; // jump, dash and smash wait here until the next step
 
@@ -51,6 +52,9 @@ public partial class Main : Node3D
             }
         });
 
+        feedback = new Feedback();
+        AddChild(feedback);
+
         if (bench) DisplayServer.WindowSetVsyncMode(DisplayServer.VSyncMode.Disabled);
         else Input.MouseMode = Input.MouseModeEnum.Captured;
         run = new Run(perFloor, (int)(GD.Randi() % 100000));
@@ -78,7 +82,8 @@ public partial class Main : Node3D
     {
         // ponytail: one step per frame, capped. Use a fixed step with smoothing if movement ever varies by machine.
         float dt = MathF.Min((float)delta, 1 / 30f);
-        run.Step(dt, bench ? BenchInput(delta) : ReadInput());
+        run.Step(dt * feedback.TimeScale, bench ? BenchInput(delta) : ReadInput());
+        feedback.Track(dt, run);
         pressed = default(PlayerInput);
         DrawTiles();
         DrawEnemies();
@@ -136,8 +141,9 @@ public partial class Main : Node3D
     {
         var at = new Vector3(run.Player.X, run.Player.Y + 0.9f, run.Player.Z);
         player.Position = at;
-        camera.Position = at + new Vector3(MathF.Sin(yaw) * 13, 13, MathF.Cos(yaw) * 13);
+        camera.Position = at + new Vector3(MathF.Sin(yaw) * 13, 13 + feedback.CameraLift, MathF.Cos(yaw) * 13);
         camera.LookAt(at);
+        camera.Position += feedback.Shake;
     }
 
     /// Each instance is three rows of the transform (axes, then position), then the colour.
