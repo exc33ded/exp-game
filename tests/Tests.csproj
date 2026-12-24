@@ -5,6 +5,6 @@
     <Optimize>true</Optimize>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../game/core/*.cs" LinkBase="core" />
+    <Compile Include="../game/core/**/*.cs" />
   </ItemGroup>
 </Project>

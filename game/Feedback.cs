@@ -90,6 +90,13 @@ public partial class Feedback : CanvasLayer
     /// Makes a thud in code: a falling tone mixed with noise, fading out.
     AudioStreamPlayer AddSound(float pitch, float seconds, float noise)
     {
+        AudioStreamPlayer player = MakeSound(pitch, seconds, noise);
+        AddChild(player);
+        return player;
+    }
+
+    public static AudioStreamPlayer MakeSound(float pitch, float seconds, float noise)
+    {
         const int Rate = 22050;
         var random = new Random(1);
         var data = new byte[(int)(Rate * seconds) * 2];
@@ -102,13 +109,11 @@ public partial class Feedback : CanvasLayer
             data[i * 2] = (byte)sample;
             data[i * 2 + 1] = (byte)(sample >> 8);
         }
-        var player = new AudioStreamPlayer
+        return new AudioStreamPlayer
         {
             Stream = new AudioStreamWav { Format = AudioStreamWav.FormatEnum.Format16Bits, MixRate = Rate, Data = data },
             MaxPolyphony = 4,
             VolumeDb = -8, // leaves room for several sounds at once
         };
-        AddChild(player);
-        return player;
     }
 }
