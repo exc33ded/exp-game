@@ -1,0 +1,12 @@
+# docs.log: one entry per sync, newest at the bottom. The last "==" line is the sync point.
+
+== 2026-12-23 044d54f  commits: first run
+created  architecture.md                first run
+created  non-technical/how-to-play.md   first run
+created  technical/game/rules.md        first run
+created  technical/game/view.md         first run
+
+== 2026-12-23 92db112  commits: 92db112 feat: add impact effects, sounds and score display
+updated  technical/game/view.md         covers the new Feedback.cs
+updated  non-technical/how-to-play.md   explains the score
+updated  architecture.md                the view now owns effects and sound
