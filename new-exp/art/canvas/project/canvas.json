@@ -1,0 +1,158 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T18:00:00Z"
+ },
+ "title": "Beneath the Held Sea mocks",
+ "launch": {
+  "view": "canvas",
+  "page": "characters"
+ },
+ "pages": [
+  {
+   "id": "characters",
+   "name": "Characters"
+  },
+  {
+   "id": "places",
+   "name": "Places"
+  },
+  {
+   "id": "gui",
+   "name": "GUI"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1600,
+   "h": 900,
+   "title": "A. Brass instruments: playing",
+   "page": "gui"
+  },
+  "CardsA.dc.html": {
+   "x": 1680,
+   "y": 0,
+   "w": 1600,
+   "h": 900,
+   "title": "A. Brass instruments: level-up",
+   "page": "gui"
+  },
+  "HudB.dc.html": {
+   "x": 0,
+   "y": 1020,
+   "w": 1600,
+   "h": 900,
+   "title": "B. Ferry tickets: playing",
+   "page": "gui"
+  },
+  "CardsB.dc.html": {
+   "x": 1680,
+   "y": 1020,
+   "w": 1600,
+   "h": 900,
+   "title": "B. Ferry tickets: level-up",
+   "page": "gui"
+  },
+  "HudC.dc.html": {
+   "x": 0,
+   "y": 2040,
+   "w": 1600,
+   "h": 900,
+   "title": "C. Glint light: playing",
+   "page": "gui"
+  },
+  "CardsC.dc.html": {
+   "x": 1680,
+   "y": 2040,
+   "w": 1600,
+   "h": 900,
+   "title": "C. Glint light: level-up",
+   "page": "gui"
+  },
+  "Kit.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1900,
+   "h": 1920,
+   "title": "Kit: three looks",
+   "page": "characters"
+  },
+  "Heroes.dc.html": {
+   "x": 1980,
+   "y": 0,
+   "w": 1900,
+   "h": 1180,
+   "title": "Later heroes",
+   "page": "characters"
+  },
+  "Place-village.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1600,
+   "h": 1020,
+   "title": "Longberth",
+   "page": "places"
+  },
+  "Place-kelpstand.dc.html": {
+   "x": 1680,
+   "y": 0,
+   "w": 1600,
+   "h": 1020,
+   "title": "1. The Kelpstand",
+   "page": "places"
+  },
+  "Place-pans.dc.html": {
+   "x": 0,
+   "y": 1140,
+   "w": 1600,
+   "h": 1020,
+   "title": "2. The Pans",
+   "page": "places"
+  },
+  "Place-undertrench.dc.html": {
+   "x": 1680,
+   "y": 1140,
+   "w": 1600,
+   "h": 1020,
+   "title": "3. The Undertrench",
+   "page": "places"
+  },
+  "Place-harbour.dc.html": {
+   "x": 0,
+   "y": 2280,
+   "w": 1600,
+   "h": 1020,
+   "title": "4. Corrin Harbour",
+   "page": "places"
+  },
+  "Place-glass.dc.html": {
+   "x": 1680,
+   "y": 2280,
+   "w": 1600,
+   "h": 1020,
+   "title": "5. The Glass",
+   "page": "places"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "CardsA.dc.html",
+  "HudB.dc.html",
+  "CardsB.dc.html",
+  "HudC.dc.html",
+  "CardsC.dc.html",
+  "Kit.dc.html",
+  "Heroes.dc.html",
+  "Place-village.dc.html",
+  "Place-kelpstand.dc.html",
+  "Place-pans.dc.html",
+  "Place-undertrench.dc.html",
+  "Place-harbour.dc.html",
+  "Place-glass.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}
